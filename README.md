@@ -27,23 +27,20 @@ Screenshots will be added after the public release.
 
 ## Requirements
 
-- Jellyfin 12.4.x.
-- .NET 10 runtime, as required by the target Jellyfin environment.
-- Home Screen Sections plugin 3.0.4.0 or a compatible version.
+- Jellyfin 12.4
+- Home Screen Sections ([https://github.com/IAmParadox27/jellyfin-plugin-home-sections](https://github.com/IAmParadox27/jellyfin-plugin-home-sections))
 - TMDB API key for daily and weekly rankings.
 - Trakt Client ID for monthly rankings.
 
-Home Screen Sections is a separate Jellyfin plugin and must be installed
-independently.
-
 ## Installation
 
-1. Install Home Screen Sections in Jellyfin.
-2. Install TrendingShelf using its release package.
-3. Restart Jellyfin if required.
+1. Add `https://raw.githubusercontent.com/Setya775/TrendingShelf/main/manifest.json` to your plugin repositories.
+2. Install `TrendingShelf` from the Catalogue.
+3. Restart Jellyfin.
 4. Open the TrendingShelf plugin configuration page.
-5. Configure your TMDB API key and Trakt Client ID.
-6. Open the Jellyfin home screen and verify the TrendingShelf section.
+5. Configure your TMDB API key or Trakt Client ID.
+6. Save the settings.
+7. Force refresh your webpage (or app) and verify the TrendingShelf section.
 
 See [Build and Installation](docs/BUILD-AND-INSTALL.md) for development
 and installation details.
