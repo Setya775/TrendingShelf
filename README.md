@@ -41,6 +41,7 @@ Screenshots will be added after the public release.
 5. Configure your TMDB API key or Trakt Client ID.
 6. Save the settings.
 7. Force refresh your webpage (or app) and verify the TrendingShelf section.
+8. [Optional CSS](https://github.com/Setya775/TrendingShelf#optional-css)
 
 See [Build and Installation](docs/BUILD-AND-INSTALL.md) for development
 and installation details.
@@ -87,15 +88,13 @@ See [HSS Integration](docs/HSS-INTEGRATION.md).
 
 ## Optional CSS
 
-The repository includes an optional stylesheet:
+To install it, go to **Dashboard > Branding > Custom CSS** and paste:
 
-`web/trendingshelf.css`
+```css
+@import url('https://cdn.jsdelivr.net/gh/Setya775/trendingshelf@main/web/trendingshelf.css');
+```
 
 It adds visual ranking numbers to the poster cards.
-
-The stylesheet can be hosted through jsDelivr after publication.
-For stable installations, use a version-pinned URL rather than the
-moving `main` branch.
 
 ## Building from source
 
