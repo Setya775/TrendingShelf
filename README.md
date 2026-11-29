@@ -23,7 +23,17 @@ watch.
 
 ## Screenshots
 
-Screenshots will be added after the public release.
+<p align="center">
+  <img src="screenshots/withoutcss.png" alt="Without CSS" width="100%">
+  <br>
+  <em>Without CSS</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/withcss.png" alt="With CSS" width="100%">
+  <br>
+  <em>With CSS</em>
+</p>
 
 ## Requirements
 
