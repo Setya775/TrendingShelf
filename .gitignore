@@ -1,0 +1,41 @@
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Local backups and temporary files
+/backups/
+*.bak
+*.bak-*
+*.zip
+
+# Experimental inspection tools
+/HssInspector/
+/hss-inspection.txt
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# HSS is a separate Jellyfin dependency
+src/WorldTop10.Plugin/lib/*.dll
+
+# Old experimental frontend files
+/web/worldtop10.css
+/web/worldtop10.js
+
+# Old installation artifacts
+/install/
+
+# Old generated binaries outside the distribution package
+/release/*.dll

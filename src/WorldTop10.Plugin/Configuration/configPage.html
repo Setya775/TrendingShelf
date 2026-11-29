@@ -1,0 +1,276 @@
+
+<div id="worldTop10Page"
+     data-role="page"
+     class="page type-interior pluginConfigurationPage"
+     data-require="emby-input,emby-button,emby-select">
+
+    <div data-role="content">
+        <div class="content-primary">
+            <h2>TrendingShelf</h2>
+
+            <p>
+                Ranking de popularidade de filmes e séries
+                da sua biblioteca Jellyfin.
+            </p>
+
+            <form id="worldTop10Form">
+
+                <h3>Critérios do ranking</h3>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="rankingPeriod">
+                        Período do ranking
+                    </label>
+
+                    <select id="rankingPeriod" is="emby-select">
+                        <option value="daily">Diário</option>
+                        <option value="weekly">Semanal</option>
+                        <option value="monthly">Mensal</option>
+                    </select>
+
+                    <div class="fieldDescription">
+                        Diário e semanal utilizam o TMDB.
+                        Mensal utiliza os títulos mais assistidos no Trakt.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="mediaType">
+                        Tipo de conteúdo
+                    </label>
+
+                    <select id="mediaType" is="emby-select">
+                        <option value="mixed">Filmes e séries</option>
+                        <option value="movies">Somente filmes</option>
+                        <option value="series">Somente séries</option>
+                    </select>
+                </div>
+
+                <h3>TMDB</h3>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="tmdbApiKey">
+                        Chave API do TMDB
+                    </label>
+
+                    <input id="tmdbApiKey"
+                           type="password"
+                           is="emby-input"
+                           autocomplete="new-password"
+                           placeholder="Cole sua chave API aqui">
+
+                    <div class="fieldDescription" id="keyStatus">
+                        Carregando configuração...
+                    </div>
+
+                    <p>
+                        Obtenha sua chave em
+                        <a href="https://www.themoviedb.org/settings/api"
+                           target="_blank" rel="noopener">
+                            configurações da API do TMDB
+                        </a>.
+                    </p>
+                </div>
+
+                <h3>Trakt</h3>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="traktClientId">
+                        Client ID do Trakt
+                    </label>
+
+                    <input id="traktClientId"
+                           type="text"
+                           is="emby-input"
+                           autocomplete="off"
+                           placeholder="Cole seu Client ID do Trakt">
+
+                    <div class="fieldDescription">
+                        Necessário para utilizar o ranking mensal.
+                        Não informe o Client Secret neste campo.
+                    </div>
+
+                    <p>
+                        Crie seu aplicativo em
+                        <a href="https://trakt.tv/oauth/applications"
+                           target="_blank" rel="noopener">
+                            aplicações do Trakt
+                        </a>.
+                    </p>
+                </div>
+
+                <h3>Atualização</h3>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="refreshInterval">
+                        Intervalo de atualização
+                    </label>
+
+                    <select id="refreshInterval" is="emby-select">
+                        <option value="1">1 hora</option>
+                        <option value="3">3 horas</option>
+                        <option value="6">6 horas</option>
+                        <option value="12">12 horas</option>
+                        <option value="24">24 horas</option>
+                    </select>
+                </div>
+
+                <button is="emby-button"
+                        type="submit"
+                        class="raised button-submit block">
+                    <span>Salvar configurações</span>
+                </button>
+            </form>
+
+            <div id="worldTop10Message"
+                 style="margin-top: 1em;"
+                 aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var page = document.querySelector('#worldTop10Page');
+
+            if (!page || page.dataset.initialized === 'true') {
+                return;
+            }
+
+            page.dataset.initialized = 'true';
+
+            var pluginId = 'a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c';
+
+            var form = page.querySelector('#worldTop10Form');
+            var apiKeyInput = page.querySelector('#tmdbApiKey');
+            var traktClientIdInput = page.querySelector('#traktClientId');
+            var intervalInput = page.querySelector('#refreshInterval');
+            var rankingPeriodInput = page.querySelector('#rankingPeriod');
+            var mediaTypeInput = page.querySelector('#mediaType');
+            var keyStatus = page.querySelector('#keyStatus');
+            var message = page.querySelector('#worldTop10Message');
+
+            function showMessage(text, error) {
+                message.textContent = text;
+                message.style.color = error ? '#e05b5b' : '#55a66f';
+            }
+
+            function showError(prefix, error) {
+                console.error('[TrendingShelf] ' + prefix, error);
+
+                showMessage(
+                    prefix + ': ' + (error && error.message
+                        ? error.message
+                        : String(error)),
+                    true
+                );
+            }
+
+            function loadConfiguration() {
+                Dashboard.showLoadingMsg();
+
+                ApiClient.getPluginConfiguration(pluginId)
+                    .then(function (config) {
+                        intervalInput.value =
+                            String(config.RefreshIntervalHours || 6);
+
+                        rankingPeriodInput.value =
+                            config.RankingPeriod || 'daily';
+
+                        mediaTypeInput.value =
+                            config.MediaType || 'mixed';
+
+                        traktClientIdInput.value =
+                            config.TraktClientId || '';
+
+                        keyStatus.textContent = config.TmdbApiKey
+                            ? 'Chave TMDB já configurada. Deixe vazio para mantê-la.'
+                            : 'Nenhuma chave TMDB configurada.';
+
+                        showMessage('', false);
+                    })
+                    .catch(function (error) {
+                        showError('Erro ao carregar configurações', error);
+                    })
+                    .finally(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+            }
+
+            page.addEventListener('pageshow', loadConfiguration);
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                var newKey = apiKeyInput.value.trim();
+                var newTraktClientId = traktClientIdInput.value.trim();
+                var newInterval = parseInt(intervalInput.value, 10);
+
+                Dashboard.showLoadingMsg();
+                showMessage('Salvando configurações...', false);
+
+                ApiClient.getPluginConfiguration(pluginId)
+                    .then(function (config) {
+                        if (newKey) {
+                            config.TmdbApiKey = newKey;
+                        }
+
+                        if (!config.TmdbApiKey) {
+                            throw new Error(
+                                'Informe a chave API do TMDB antes de salvar.'
+                            );
+                        }
+
+                        config.TraktClientId = newTraktClientId;
+
+                        config.RankingPeriod =
+                            rankingPeriodInput.value;
+
+                        config.MediaType =
+                            mediaTypeInput.value;
+
+                        config.RefreshIntervalHours =
+                            Number.isInteger(newInterval) ? newInterval : 6;
+
+                        return ApiClient.updatePluginConfiguration(
+                            pluginId,
+                            config
+                        );
+                    })
+                    .then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+
+                        return ApiClient.getPluginConfiguration(pluginId);
+                    })
+                    .then(function (savedConfig) {
+                        apiKeyInput.value = '';
+
+                        keyStatus.textContent = savedConfig.TmdbApiKey
+                            ? 'Chave TMDB configurada e confirmada.'
+                            : 'A chave não foi confirmada pelo servidor.';
+
+                        if (!savedConfig.TmdbApiKey) {
+                            throw new Error(
+                                'O Jellyfin não confirmou o salvamento da chave.'
+                            );
+                        }
+
+                        traktClientIdInput.value =
+                            savedConfig.TraktClientId || '';
+
+                        showMessage(
+                            'Configurações salvas com sucesso!',
+                            false
+                        );
+                    })
+                    .catch(function (error) {
+                        showError('Erro ao salvar configurações', error);
+                    })
+                    .finally(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+            });
+
+            console.log('[TrendingShelf] Página de configuração inicializada.');
+        })();
+    </script>
+</div>

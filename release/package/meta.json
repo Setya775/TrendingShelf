@@ -1,0 +1,15 @@
+{
+  "category": "General",
+  "changelog": "Initial public TrendingShelf release.",
+  "description": "Daily and weekly TMDB popularity rankings and monthly Trakt watched rankings, limited to content available in the user's Jellyfin library.",
+  "guid": "a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c",
+  "name": "TrendingShelf",
+  "overview": "Discover the trending movies and series available in your Jellyfin library.",
+  "owner": "Setya",
+  "targetAbi": "12.4.0.0",
+  "timestamp": "2026-11-29T16:23:56.0000000Z",
+  "version": "0.1.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "assemblies": []
+}

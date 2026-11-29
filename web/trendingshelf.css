@@ -1,0 +1,60 @@
+/* Zera o contador */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer {
+  counter-reset: top10;
+}
+
+/* Card: abre espaço à esquerda DENTRO do próprio card */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card {
+  counter-increment: top10;
+  position: relative;
+  overflow: visible !important;
+  margin-left: 0 !important;
+  padding-left: 60px;
+  box-sizing: content-box;
+}
+
+/* Número contornado, no espaço à esquerda */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card::before {
+  content: counter(top10) !important;
+  display: block !important;
+  position: absolute;
+  left: 0;
+  bottom: 90px;
+  z-index: 0;
+  font-size: 180px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -10px;
+  color: transparent;
+  -webkit-text-stroke: 4px #595959;
+  pointer-events: none;
+}
+
+/* Pôster acima do número */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card > .cardBox {
+  position: relative;
+  z-index: 1;
+}
+
+/* Limita a 1 a 10 */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card:nth-child(n+11)::before {
+  display: none !important;
+}
+
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card:nth-child(n+11) {
+  padding-left: 0;
+}
+
+/* Décimo card: mais espaço para o "10" */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card:nth-child(1) {
+  padding-left: 50px;
+}
+
+/* Décimo card: mais espaço para o "10" */
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card:nth-child(10) {
+  padding-left: 135px;
+}
+
+.verticalSection.a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c .itemsContainer > .card:nth-child(10)::before {
+  letter-spacing: -30px;
+}
