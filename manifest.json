@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "a91f3e8a-7b42-4c19-9d65-2f8b6e1a503c",
+    "name": "TrendingShelf",
+    "description": "Displays trending movies and TV shows in Jellyfin.",
+    "overview": "A Jellyfin plugin that adds a trending content shelf to the home screen.",
+    "owner": "Setya",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.1.0.0",
+        "changelog": "Initial public release.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Setya775/TrendingShelf/releases/download/v0.1.0/TrendingShelf-v0.1.0.zip",
+        "checksum": "4cd9e8cf593bbc4ed28ac76bbd425e58",
+        "timestamp": "2026-11-29T18:28:00Z"
+      }
+    ]
+  }
+]
